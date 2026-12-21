@@ -44,6 +44,10 @@ function buzz(kind){
   try{ if(navigator.vibrate) navigator.vibrate({bad:35, win:[30,60,30,60,70], lose:[180]}[kind]||20); }catch(e){}
 }
 let modalReturn=null;
+/* v18.2: versão e direitos no fundo do ecrã inicial e das Configurações.
+   A versão vem de VERSION em assets/sw.js (o build.py troca 18.2); o ano é o do aparelho. */
+const APP_VER='18.2';
+['appFoot','appFoot2'].forEach(id=>{ const e=$(id); if(e) e.textContent=`Versão ${APP_VER} · © ${new Date().getFullYear()} Mitra Games`; });
 const MODALS=['help','settings','lbm','fm'];   // v18.1: fm = janela dos formulários (password, grupos, nome)
 let skipPop=false;   // v18: fechar uma janela no jogo não pode voltar ao início (o popstate do history.back() é ignorado)
 const anyModal = () => MODALS.find(m=>{ const el=$(m); return el && !el.hidden; }) || null;
@@ -470,7 +474,7 @@ function renderHome(){
   document.querySelectorAll('#optDiff .choice').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===prefs.tries));
   [4,5,6,7].forEach(n=>$('n'+n).textContent = fmt(SECRET[prefs.v][n].length)+' palavras');
   $('secSolo').hidden = mode!=='solo'; $('secDaily').hidden = mode!=='daily'; $('secDuel').hidden = mode!=='duel'; $('secComp').hidden = mode!=='comp';
-  $('optsLenDiff').hidden = mode==='daily' || (mode==='duel' && D && !D.finished); $('optVar').closest('.opt').hidden = false;
+  $('optsLenDiff').hidden = mode==='daily' || (mode==='duel' && D && !D.finished);
   const u = Math.max(1, Math.round(prefs.tries/3));
   $('example').innerHTML = u>1
     ? `Com as opções escolhidas, acertar à ${u}.ª tentativa vale <b>${fmt(points(prefs.len,prefs.tries,u))} pontos</b>; à 1.ª vale ${fmt(points(prefs.len,prefs.tries,1))}.`
@@ -706,7 +710,7 @@ async function loadComp(quiet){
 }
 function renderComp(){
   const c=$('compCard'); if(!c) return;
-  $('optVar').closest('.opt').hidden = !!compCur; $('optsLenDiff').hidden = true;   // tamanho e dificuldade são sorteados por palavra
+  $('optsLenDiff').hidden = true;   // tamanho e dificuldade são sorteados por palavra
   if(!onlineOn()){ c.innerHTML='<p class="muted">A competição precisa do ranking online, que não está ligado nesta versão do jogo.</p>'; return; }
   if(!me.name || (auth && auth.step==='code')){
     const rc=$('rankCard'); if(rc) rc.innerHTML='';   // evita formulários com o mesmo id noutro separador
@@ -726,7 +730,7 @@ function renderComp(){
   const form = compForm==='new' ? `<div class="invite"><b>Nova competição</b>
       <div class="opt"><h2>Palavras</h2><div class="choices c3" id="cWords">${C_WORDS.map(n=>`<button class="choice" data-v="${n}" aria-pressed="${n===compSetup.words}"><b>${n}</b><span>palavras</span></button>`).join('')}</div></div>
       <div class="opt"><h2>Prazo</h2><div class="choices c3" id="cDays">${[1,7,30].map(n=>`<button class="choice" data-v="${n}" aria-pressed="${n===compSetup.days}"><b>${C_DAYS[n]}</b><span>a partir do início</span></button>`).join('')}</div></div>
-      <p class="muted">Português de ${esc(VLBL[prefs.v])} (escolhido acima). Todos jogam as mesmas palavras pela mesma ordem; cada palavra tem o seu tamanho (4 a 6 letras) e a sua dificuldade, sorteados ao iniciar.</p>
+      <p class="muted">Português de ${esc(VLBL[prefs.v])} (escolhido nas Configurações). Todos jogam as mesmas palavras pela mesma ordem; cada palavra tem o seu tamanho (4 a 6 letras) e a sua dificuldade, sorteados ao iniciar.</p>
       <div class="btns"><button class="btn" id="cCreate">Criar competição</button><button class="btn ghost" id="cNo">Cancelar</button></div></div>`
     : compForm==='join' ? `<div class="field"><input id="cCode" maxlength="12" placeholder="Código de 6 letras" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" aria-label="Código da competição"><button class="btn" id="cJoin">Entrar</button></div>` : '';
   c.innerHTML=`<div class="dhead"><h3>Competição</h3><span class="muted">${me.acct?'Ligado':'A jogar'} como <b>${esc(me.name)}</b></span></div>

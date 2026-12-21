@@ -256,6 +256,7 @@ body.ingame #game{min-height:0}
 .sheet h3{font:700 15px var(--display);margin:6px 0 0}
 .sheet p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
 .fmbody{display:flex;flex-direction:column;gap:12px}
+.appfoot{margin:8px 0 0;text-align:center;font-size:12px;color:var(--muted);opacity:.85}
 .sheet .btns{justify-content:flex-end;position:sticky;bottom:-16px;background:var(--surface);padding-block:10px 0}
 /* ===== v9: estatísticas e definições ===== */
 .dist{display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
@@ -371,6 +372,11 @@ body.ingame #game{min-height:0}
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setT" hidden>
   <div class="sheet" role="document">
     <h2 id="setT">Configurações</h2>
+    <div class="opt"><h2>Idioma</h2>
+      <div class="choices c2" id="optVar">
+        <button class="choice" id="vpt" data-v="pt"><b>Portugal</b><span>facto, ecrã, económico</span></button>
+        <button class="choice" id="vbr" data-v="br"><b>Brasil</b><span>fato, tela, econômico</span></button>
+      </div><p class="muted" id="varNote">Muda as palavras de todos os modos e os rankings que vê.</p></div>
     <div class="opt"><h2>Teclado</h2>
       <div class="kbopt" id="setKb">
         <button class="choice" data-v="pt"><b>Português</b><span>⌫ em cima, Enviar em L</span><svg class="kbmini" viewBox="-1 -1 186.0 53.0" aria-hidden="true" focusable="false"><rect class="k" x="0.6" y="0" width="14.8" height="15" rx="2"/><text x="8.0" y="10.1">Q</text><rect class="k" x="16.6" y="0" width="14.8" height="15" rx="2"/><text x="24.0" y="10.1">W</text><rect class="k" x="32.6" y="0" width="14.8" height="15" rx="2"/><text x="40.0" y="10.1">E</text><rect class="k" x="48.6" y="0" width="14.8" height="15" rx="2"/><text x="56.0" y="10.1">R</text><rect class="k" x="64.6" y="0" width="14.8" height="15" rx="2"/><text x="72.0" y="10.1">T</text><rect class="k" x="80.6" y="0" width="14.8" height="15" rx="2"/><text x="88.0" y="10.1">Y</text><rect class="k" x="96.6" y="0" width="14.8" height="15" rx="2"/><text x="104.0" y="10.1">U</text><rect class="k" x="112.6" y="0" width="14.8" height="15" rx="2"/><text x="120.0" y="10.1">I</text><rect class="k" x="128.6" y="0" width="14.8" height="15" rx="2"/><text x="136.0" y="10.1">O</text><rect class="k" x="144.6" y="0" width="14.8" height="15" rx="2"/><text x="152.0" y="10.1">P</text><rect class="k" x="0.6" y="18" width="14.8" height="15" rx="2"/><text x="8.0" y="28.1">A</text><rect class="k" x="16.6" y="18" width="14.8" height="15" rx="2"/><text x="24.0" y="28.1">S</text><rect class="k" x="32.6" y="18" width="14.8" height="15" rx="2"/><text x="40.0" y="28.1">D</text><rect class="k" x="48.6" y="18" width="14.8" height="15" rx="2"/><text x="56.0" y="28.1">F</text><rect class="k" x="64.6" y="18" width="14.8" height="15" rx="2"/><text x="72.0" y="28.1">G</text><rect class="k" x="80.6" y="18" width="14.8" height="15" rx="2"/><text x="88.0" y="28.1">H</text><rect class="k" x="96.6" y="18" width="14.8" height="15" rx="2"/><text x="104.0" y="28.1">J</text><rect class="k" x="112.6" y="18" width="14.8" height="15" rx="2"/><text x="120.0" y="28.1">K</text><rect class="k" x="128.6" y="18" width="14.8" height="15" rx="2"/><text x="136.0" y="28.1">L</text><rect class="k" x="144.6" y="18" width="14.8" height="15" rx="2"/><text x="152.0" y="28.1">Ç</text><rect class="k" x="24.6" y="36" width="14.8" height="15" rx="2"/><text x="32.0" y="46.1">Z</text><rect class="k" x="40.6" y="36" width="14.8" height="15" rx="2"/><text x="48.0" y="46.1">X</text><rect class="k" x="56.6" y="36" width="14.8" height="15" rx="2"/><text x="64.0" y="46.1">C</text><rect class="k" x="72.6" y="36" width="14.8" height="15" rx="2"/><text x="80.0" y="46.1">V</text><rect class="k" x="88.6" y="36" width="14.8" height="15" rx="2"/><text x="96.0" y="46.1">B</text><rect class="k" x="104.6" y="36" width="14.8" height="15" rx="2"/><text x="112.0" y="46.1">N</text><rect class="k" x="120.6" y="36" width="14.8" height="15" rx="2"/><text x="128.0" y="46.1">M</text><rect class="k" x="160.6" y="0" width="22.8" height="15" rx="2"/><path class="i" d="M167.0,7.5 l3,-3.5 h7 v7 h-7 z"/><path class="s" d="M162.6,18 H181.4 Q183.4,18 183.4,20 V49 Q183.4,51 181.4,51 H138.6 Q136.6,51 136.6,49 V38 Q136.6,36 138.6,36 H160.6 V20 Q160.6,18 162.6,18 Z"/><text class="st" x="160.0" y="46.1">Enviar</text></svg></button>
@@ -382,6 +388,7 @@ body.ingame #game{min-height:0}
       <label class="toggle" for="setVib"><span><b>Vibração</b><small>Ao acertar, falhar ou escrever uma palavra inválida</small></span><input type="checkbox" class="switch" id="setVib"></label>
     </div>
     <a class="linkbtn" id="privLink" href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
+    <p class="appfoot" id="appFoot2"></p>
     <div class="btns"><button class="btn" id="setClose">Fechar</button></div>
   </div>
 </div>
@@ -407,11 +414,6 @@ body.ingame #game{min-height:0}
         <button class="choice" data-v="on"><b>Online</b><span>conta para o ranking</span></button>
       </div></div>
 
-    <div class="opt"><h2>Português</h2>
-      <div class="choices c2" id="optVar">
-        <button class="choice" id="vpt" data-v="pt"><b>Portugal</b><span>facto, ecrã, económico</span></button>
-        <button class="choice" id="vbr" data-v="br"><b>Brasil</b><span>fato, tela, econômico</span></button>
-      </div></div>
 
     <div id="optsLenDiff" class="stack">
     <div class="opt"><h2>Letras</h2>
@@ -458,6 +460,7 @@ body.ingame #game{min-height:0}
       <div class="card" id="compCard"></div>
     </section>
 
+    <p class="appfoot" id="appFoot"></p>
   </section>
 
   <!-- GAME -->
