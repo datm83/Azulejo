@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Política de privacidade · Azulejo das Palavras</title>
+<style>
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+:root{--bg:#EEF1F6;--card:#fff;--ink:#16223A;--muted:#5B6782;--line:#C9D1E0;--accent:#1F4E9C}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#0E1524;--card:#16203A;--ink:#E8EDF7;--muted:#9AA6C0;--line:#2C3A5C;--accent:#7FA6EC}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Figtree","Segoe UI",system-ui,sans-serif;padding:24px 16px}
+main{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 26px}
+h1{font:800 28px/1.15 "Bricolage Grotesque","Segoe UI",sans-serif;margin:0 0 4px}
+h2{font-size:17px;margin:26px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)} .muted{color:var(--muted);font-size:14px}
+ul{padding-left:20px} li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Política de privacidade</h1>
+<p class="muted">Azulejo das Palavras · última atualização: 20/12/2026</p>
+
+<h2>1. Quem é o responsável</h2>
+<p>O Azulejo das Palavras é um jogo pessoal, sem fins comerciais, mantido por Daniel Martins. Contacto para questões de privacidade: <b>[email de contacto]</b>.</p>
+
+<h2>2. O jogo funciona sem conta</h2>
+<p>Os modos Sozinho, Duelo e Palavra do dia funcionam sem registo e sem internet. O progresso, as estatísticas e as definições ficam guardados apenas no seu aparelho (armazenamento local do navegador ou da app) e não são enviados para nenhum servidor.</p>
+
+<h2>3. Ranking de amigos (opcional)</h2>
+<p>Só se decidir usar o ranking de amigos da Palavra do dia, o jogo envia para o servidor:</p>
+<ul>
+  <li>o nome de jogador que escolher (recomendamos uma alcunha em vez do nome completo);</li>
+  <li>um identificador aleatório do aparelho e um código secreto (guardado apenas em forma cifrada);</li>
+  <li>se criar uma conta: a password e o código de recuperação, guardados apenas em forma cifrada irreversível (bcrypt) — nunca os conseguimos ler — e as sessões abertas em cada aparelho;</li>
+  <li>os grupos que criar ou em que entrar (código, nome do grupo e membros);</li>
+  <li>os resultados da palavra do dia: dia, variante (Portugal ou Brasil), pontos, número de tentativas e a grelha de cores.</li>
+</ul>
+<p>Não recolhemos e-mail, localização, contactos nem qualquer identificador de publicidade. Para proteger o serviço contra abusos, o servidor guarda durante 2 dias um resumo truncado e irreversível do endereço IP.</p>
+
+<h2>4. Para que servem os dados</h2>
+<p>Apenas para mostrar o ranking entre os membros do seu grupo. A base legal é a execução do serviço que pediu (artigo 6.º, n.º 1, alínea b) do RGPD). Não há publicidade, analítica, perfis nem venda de dados.</p>
+
+<h2>5. Onde ficam os dados</h2>
+<ul>
+  <li><b>Supabase</b> (base de dados do ranking), região <b>[região do projeto Supabase]</b>, que usa a rede da Cloudflare;</li>
+  <li><b>GitHub Pages</b> (alojamento do site do jogo), que regista o endereço IP de quem visita o site.</li>
+</ul>
+<p>Estes prestadores atuam como subcontratantes. Eventuais transferências para fora da UE estão cobertas pelo EU-US Data Privacy Framework ou por cláusulas contratuais-tipo.</p>
+
+<h2>6. Durante quanto tempo</h2>
+<p>Os dados do ranking ficam guardados até os apagar ou até 12 meses sem jogar. Os registos técnicos dos prestadores são de curta duração.</p>
+
+<h2>7. Os seus direitos e como apagar os dados</h2>
+<ul>
+  <li><b>Apagar:</b> no jogo, em Palavra do dia → Ranking de amigos → «Apagar os meus dados do ranking». Isto apaga do servidor o seu nome, grupos e resultados.</li>
+  <li><b>Corrigir:</b> pode mudar o seu nome em «Mudar nome».</li>
+  <li><b>Conta:</b> pode mudar a password, gerar um código de recuperação novo ou terminar a sessão no ranking de amigos. Sem o código de recuperação não é possível recuperar uma password esquecida.</li>
+  <li>Se já não tiver o jogo, pode pedir o apagamento ou o acesso aos seus dados pelo contacto acima.</li>
+  <li>Tem também direito a apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).</li>
+</ul>
+
+<h2>8. Menores</h2>
+<p>O jogo não pede a idade. Quem tiver menos de 13 anos deve usar o ranking apenas com autorização dos pais e sempre com uma alcunha.</p>
+
+<h2>9. Segurança</h2>
+<p>Todas as ligações usam HTTPS. O servidor só aceita pedidos através de funções controladas, com limites de utilização e sem acesso direto às tabelas.</p>
+</main>
+</body>
+</html>
