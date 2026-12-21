@@ -1,6 +1,6 @@
 // Azulejo das Palavras - service worker (funcionamento offline)
 // Ao publicar uma nova versão, aumente o número abaixo.
-const VERSION = 'azulejo-v18';
+const VERSION = 'azulejo-v18.1';
 const FILES = ['./', './index.html', './app.js', './config.js', './guard.js', './sw-register.js', './privacidade.html', './manifest.webmanifest',
   './fonts/bricolage-grotesque-latin-500-normal.woff2', './fonts/bricolage-grotesque-latin-700-normal.woff2', './fonts/bricolage-grotesque-latin-800-normal.woff2',
   './fonts/figtree-latin-400-normal.woff2', './fonts/figtree-latin-500-normal.woff2', './fonts/figtree-latin-600-normal.woff2',

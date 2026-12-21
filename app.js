@@ -12,8 +12,8 @@ if(!W.secret && typeof W.sx==='string'){
   for(let i=0;i<b.length;i++){ x^=x<<13; x^=x>>>17; x^=x<<5; u[i]=b.charCodeAt(i)^(x&0xFF); }
   W.secret=JSON.parse(new TextDecoder().decode(u)); delete W.sx;
 }
-const VALID = {}; [4,5,6].forEach(n=>VALID[n]=new Set(W.valid[n].split(' ')));
-const SECRET = {pt:{},br:{}}; ['pt','br'].forEach(v=>[4,5,6].forEach(n=>SECRET[v][n]=W.secret[v][n].split(' ')));
+const VALID = {}; [4,5,6,7].forEach(n=>VALID[n]=new Set(W.valid[n].split(' ')));
+const SECRET = {pt:{},br:{}}; ['pt','br'].forEach(v=>[4,5,6,7].forEach(n=>SECRET[v][n]=W.secret[v][n].split(' ')));
 const norm = w => w.replace(/ç/g,'c').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const LBL = {10:'Fácil',6:'Normal',4:'Difícil'}, VLBL={pt:'Portugal',br:'Brasil'};
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -44,7 +44,7 @@ function buzz(kind){
   try{ if(navigator.vibrate) navigator.vibrate({bad:35, win:[30,60,30,60,70], lose:[180]}[kind]||20); }catch(e){}
 }
 let modalReturn=null;
-const MODALS=['help','settings','lbm'];
+const MODALS=['help','settings','lbm','fm'];   // v18.1: fm = janela dos formulários (password, grupos, nome)
 let skipPop=false;   // v18: fechar uma janela no jogo não pode voltar ao início (o popstate do history.back() é ignorado)
 const anyModal = () => MODALS.find(m=>{ const el=$(m); return el && !el.hidden; }) || null;
 function openModal(id, focusId){
@@ -112,7 +112,6 @@ let prefs = store.get('az-prefs2',null); if(!isObj(prefs)) prefs={v:'pt',len:5,t
 if(!['pt','br'].includes(prefs.v)) prefs.v='pt';
 prefs.on = prefs.on===true;   // v18: Sozinho online
 if(![4,5,6,7].includes(prefs.len)) prefs.len=5;
-if(prefs.len===7 && !prefs.on) prefs.len=6;   // 7 letras só no Sozinho online
 if(![4,6,10].includes(prefs.tries)) prefs.tries=6;
 let mode = store.get('az-mode','solo'); if(!['solo','daily','duel','comp'].includes(mode)) mode='solo';
 
@@ -123,7 +122,7 @@ function okGame(g){
     if(g.srv){   // v18: palavra do dia avaliada no servidor (a palavra só se sabe no fim)
       if(g.mode!=='daily' || ![4,5,6,7].includes(g.len) || typeof g.secret!=='string' || g.secret.length>g.len+2) return false;
     } else {
-      if(![4,5,6].includes(g.len)) return false;
+      if(![4,5,6,7].includes(g.len)) return false;   // v18.1: 7 letras também no aparelho
       if(typeof g.secret!=='string' || !SECRET[g.v][g.len].includes(g.secret) || g.key!==norm(g.secret)) return false;
     }
     if(!Array.isArray(g.guesses) || g.guesses.length>g.tries) return false;
@@ -143,7 +142,7 @@ const GKEY = {solo:'az-cur', daily:'az-dcur', duel:'az-dgame'};
 let S = null, screen = 'home';
 let RUN = store.get('az-run', null); if(!isObj(RUN) || typeof RUN.pts!=='number') RUN={pts:0, words:0};
 let D = store.get('az-duel', null);           // estado do duelo
-if(D && !(isObj(D) && Array.isArray(D.players) && D.players.length>=2 && D.players.every(p=>isObj(p) && typeof p.pts==='number') && [4,5,6].includes(D.len) && [4,6,10].includes(D.tries) && D.turn>=0 && D.turn<D.players.length)) D=null;
+if(D && !(isObj(D) && Array.isArray(D.players) && D.players.length>=2 && D.players.every(p=>isObj(p) && typeof p.pts==='number') && [4,5,6,7].includes(D.len) && [4,6,10].includes(D.tries) && D.turn>=0 && D.turn<D.players.length)) D=null;
 function save(){ if(S && S.mode!=='comp' && S.mode!=='online'){ G[S.mode]=S; store.set(S.mode==='daily' ? 'az-dcur-'+S.v : GKEY[S.mode], S); } store.set('az-run', RUN); store.set('az-duel', D); }
 
 const BASE={4:100,5:150,6:200,7:250}, MULT={10:1,6:2,4:3};
@@ -262,6 +261,7 @@ function applyLogin(res){
   rankData=null; rankMsg=''; saveMe();
 }
 function authErr(e){ return e && e.status ? (azMsg(e)||'O servidor recusou o pedido. Tente de novo.') : 'Sem ligação à internet. Tente quando voltar a ligar.'; }
+function showCode(){ setTimeout(()=>{ const b=$('authDone'); if(b){ b.scrollIntoView({block:'center',behavior:'smooth'}); try{ b.focus({preventScroll:true}); }catch(e){} } },60); }
 function renderAuth(c){
   const a=auth||{step:'id', name:''};
   const N=esc(a.name||'');
@@ -372,7 +372,7 @@ function renderRank(){
       ${me.acct?'<button class="linkbtn" id="aPass">Mudar password</button><button class="linkbtn" id="aCode">Código de recuperação novo</button><button class="linkbtn" id="aOut">Terminar sessão</button>':''}
       <button class="linkbtn" id="gDel">Apagar os meus dados do ranking</button>
     </div>
-    <div id="gform"></div>`;
+`;
   if($('invNo')) $('invNo').onclick=()=>{ invite=null; renderRank(); };
   if($('invJoin')) $('invJoin').onclick=async()=>{ const code=invite; try{ const name=await rpcMe('join_group',{p_code:code}); if(!name){ invite=null; renderRank(); return toastHome('Esse grupo já não existe.'); } if(!groups.some(g=>g.code===code)) groups.push({code,name}); activeGroup=code; invite=null; saveMe(); renderRank(); loadRanking(); toastHome('Entrou no grupo «'+name+'»'); }catch(e){ toastHome(e.status?(azMsg(e)||'O servidor recusou o pedido.'):'Sem ligação à internet.'); } };
   c.querySelectorAll('.chip[data-code]').forEach(b=>b.onclick=()=>{ activeGroup=b.dataset.code; saveMe(); loadRanking(); });
@@ -390,6 +390,10 @@ function renderRank(){
   if($('aCode')) $('aCode').onclick=()=>gForm('newcode');
   if($('aOut')) $('aOut').onclick=()=>gForm('logout');
 }
+/* v18.1: os formulários abrem numa janela por cima do ecrã, com o cursor no 1.º campo.
+   Antes apareciam no fim do cartão, fora do ecrã, e o botão parecia não fazer nada. */
+const GF_T={new:'Criar grupo', join:'Entrar num grupo', rename:'Mudar o nome', leave:'Sair do grupo', protect:'Criar password',
+  chpass:'Mudar password', newcode:'Código de recuperação novo', logout:'Terminar sessão', delete:'Apagar os meus dados'};
 function gForm(kind){
   const f=$('gform'); let html='';
   if(kind==='new') html=`<div class="field"><input id="gIn" maxlength="30" placeholder="Nome do grupo (ex.: Família)"><button class="btn" id="gOk">Criar</button></div>`;
@@ -401,9 +405,15 @@ function gForm(kind){
   if(kind==='newcode') html=`<form id="gPwForm" novalidate><input type="text" name="username" autocomplete="username" value="${esc(me.name)}" hidden><p class="muted">O código antigo deixa de funcionar.</p><div class="field"><input id="gOld" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="btns"><button class="btn" id="gOk" type="button">Gerar código novo</button><button class="btn ghost" id="gNo" type="button">Cancelar</button></div></form>`;
   if(kind==='logout') html=`<p class="muted">Terminar a sessão neste aparelho? Os seus pontos e grupos ficam guardados na conta e voltam quando entrar outra vez.</p><div class="btns"><button class="btn" id="gOk">Terminar sessão</button><button class="btn ghost" id="gNo">Cancelar</button></div>`;
   if(kind==='delete') html=`<p class="muted">Apagar do servidor o seu nome, os seus grupos, amigos, séries online e todos os seus resultados? Não pode ser desfeito. Os resultados guardados neste aparelho mantêm-se.</p><div class="btns"><button class="btn" id="gOk">Apagar os meus dados</button><button class="btn ghost" id="gNo">Cancelar</button></div>`;
-  f.innerHTML=html+'<p class="muted" id="gErr" hidden></p>';
-  if($('gNo')) $('gNo').onclick=()=>{ f.innerHTML=''; };
-  const inp=$('gIn'); if(inp){ inp.focus(); inp.setAttribute('enterkeyhint','done'); inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gOk').click(); } }); }
+  if(!/id="gNo"/.test(html)) html+='<div class="btns"><button class="btn ghost" id="gNo" type="button">Cancelar</button></div>';
+  $('fmT').textContent=GF_T[kind]||'';
+  f.innerHTML=html+'<p class="muted" id="gErr" role="alert" hidden></p>';
+  const done=()=>{ closeModal('fm'); f.innerHTML=''; };
+  $('gNo').onclick=done;
+  const first=f.querySelector('input:not([hidden])');
+  if($('fm').hidden) openModal('fm', first?first.id:'gOk'); else setTimeout(()=>{ try{ (first||$('gOk')).focus({preventScroll:true}); }catch(e){} },30);
+  f.querySelectorAll('input[type=password]').forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gOk').click(); } }));
+  const inp=$('gIn'); if(inp){ inp.setAttribute('enterkeyhint','done'); inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gOk').click(); } }); }
   const err=m=>{ const e=$('gErr'); if(e){ e.textContent=m; e.hidden=false; } else toastHome(m); };
   $('gOk').onclick=async()=>{
     const val=inp?inp.value.trim():'';
@@ -411,20 +421,20 @@ function gForm(kind){
       if(kind==='protect'){ const pw=$('gPw').value; if(pw!==$('gPw2').value) return err('As passwords não são iguais.'); if(pw.length<8) return err('A password precisa de pelo menos 8 caracteres.');
         if(!(await ensurePlayer())) return err('Escolha primeiro o seu nome.');
         const res=await rpc('account_create',{p_username:me.name, p_password:pw, p_id:me.id, p_secret:me.secret});
-        applyLogin(res); auth={step:'code', name:res.name, code:res.recovery_code}; f.innerHTML=''; renderRank(); return; }
+        applyLogin(res); auth={step:'code', name:res.name, code:res.recovery_code}; done(); renderRank(); showCode(); return; }
       if(kind==='chpass'){ const pw=$('gPw').value; if(pw!==$('gPw2').value) return err('As passwords não são iguais.'); if(pw.length<8) return err('A password precisa de pelo menos 8 caracteres.');
         const res=await rpc('account_change_password',{p_id:me.id, p_token:me.secret, p_old:$('gOld').value, p_new:pw}); if(res && res.error) return err(res.error);
-        f.innerHTML=''; toastHome('Password alterada'); return; }
+        done(); toastHome('Password alterada'); return; }
       if(kind==='newcode'){ const res=await rpc('account_new_recovery',{p_id:me.id, p_token:me.secret, p_password:$('gOld').value}); if(res && res.error) return err(res.error);
-        auth={step:'code', name:me.name, code:res.recovery_code}; f.innerHTML=''; renderRank(); return; }
+        auth={step:'code', name:me.name, code:res.recovery_code}; done(); renderRank(); showCode(); return; }
       if(kind==='logout'){ try{ await flushPending(); }catch(_){}
         try{ await rpc('account_logout',{p_id:me.id, p_token:me.secret}); }catch(_){}
         me={id:null, secret:null, name:'', acct:false}; groups=[]; activeGroup=null; rankData=null; store.set('az-pending',[]); auth=null;
-        saveMe(); f.innerHTML=''; renderRank(); toastHome('Sessão terminada'); return; }
+        saveMe(); done(); renderRank(); toastHome('Sessão terminada'); return; }
       if(kind==='delete'){
         if(me.id) await rpc('delete_player',{p_id:me.id,p_secret:me.secret});
         me={id:null, secret:null, name:'', acct:false}; groups=[]; activeGroup=null; rankData=null; store.set('az-pending',[]); auth=null;
-        saveMe(); f.innerHTML=''; renderRank(); toastHome('Dados do ranking apagados'); return;
+        saveMe(); done(); renderRank(); toastHome('Dados do ranking apagados'); return;
       }
       if(kind==='rename'){ if(val.length<2) return err('O nome precisa de pelo menos 2 letras.'); if(me.id) await rpcMe('rename_player',{p_name:val}); me.name=val; saveMe(); if(!me.id) await ensurePlayer(); }
       else {
@@ -435,7 +445,7 @@ function gForm(kind){
           if(!groups.some(g=>g.code===code)) groups.push({code,name}); activeGroup=code; }
         if(kind==='leave'){ await rpcMe('leave_group',{p_code:activeGroup}); groups=groups.filter(g=>g.code!==activeGroup); activeGroup=groups[0]?.code||null; }
       }
-      saveMe(); f.innerHTML=''; renderRank(); loadRanking();
+      saveMe(); done(); renderRank(); loadRanking();
     }catch(e){ err(e.status?(azMsg(e)||'O servidor recusou o pedido. Tente de novo.'):'Sem ligação à internet. Tente quando voltar a ligar.'); }
   };
 }
@@ -451,15 +461,14 @@ function inProgress(){ const s=G.solo; return s && !s.done && s.guesses.length>0
 function differs(){ const s=G.solo; return s && (s.v!==prefs.v || s.len!==prefs.len || s.tries!==prefs.tries); }
 function renderHome(){
   { const on=isOnline();
-    if(prefs.len===7 && !on){ prefs.len=6; store.set('az-prefs2',prefs); }
     document.querySelectorAll('#optWhere .choice').forEach(b=>b.setAttribute('aria-pressed', (b.dataset.v==='on')===!!prefs.on));
-    $('l7').hidden=!on; $('optLen').className='choices '+(on?'c4':'c3');
+    $('l7').hidden=false; $('optLen').className='choices c4';
     $('soloOff').hidden=on; $('soloOn').hidden=!on; $('play').hidden=false; $('optWhereBox').hidden = mode!=='solo'; }
   document.querySelectorAll('#optMode button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===mode));
   document.querySelectorAll('#optVar .choice').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===prefs.v));
   document.querySelectorAll('#optLen .choice').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===prefs.len));
   document.querySelectorAll('#optDiff .choice').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===prefs.tries));
-  [4,5,6].forEach(n=>$('n'+n).textContent = fmt(SECRET[prefs.v][n].length)+' palavras');
+  [4,5,6,7].forEach(n=>$('n'+n).textContent = fmt(SECRET[prefs.v][n].length)+' palavras');
   $('secSolo').hidden = mode!=='solo'; $('secDaily').hidden = mode!=='daily'; $('secDuel').hidden = mode!=='duel'; $('secComp').hidden = mode!=='comp';
   $('optsLenDiff').hidden = mode==='daily' || (mode==='duel' && D && !D.finished); $('optVar').closest('.opt').hidden = false;
   const u = Math.max(1, Math.round(prefs.tries/3));
@@ -874,7 +883,7 @@ function renderOnline(){
   if(!me.acct){
     if(me.name){   // tem ID sem password: proteger
       c.innerHTML=`<h3>Sozinho online</h3><p class="muted">Conta para o ranking global, com amigos. Só entram IDs com password. O seu ID <b>${esc(me.name)}</b> ainda não tem password.</p>
-        <div class="btns"><button class="btn sm" id="aProtect">Criar password</button></div><div id="gform"></div>`;
+        <div class="btns"><button class="btn sm" id="aProtect">Criar password</button></div>`;
       $('aProtect').onclick=()=>gForm('protect'); return;
     }
     c.innerHTML=`<h3>Sozinho online</h3><p class="muted">Conta para o ranking global, com amigos. Só entram IDs com password: entre na sua conta ou crie uma.</p><div id="onAuth"></div>`;
@@ -888,7 +897,7 @@ function renderOnline(){
     <div class="onrec"><div><span>Melhor série</span><b>${fmt(b.points)}</b><small class="muted">pontos</small></div><div><span>Mais palavras seguidas</span><b>${fmt(b.words)}</b><small class="muted">sem errar</small></div></div>
     <p class="muted">${cur ? `Série atual: <b>${fmt(cur.points)} pts</b> · ${int(cur.words)} ${plural(int(cur.words),'palavra','palavras')}.` : 'Ainda não há série a decorrer nesta combinação.'} Cada combinação de letras e dificuldade tem a sua série e o seu ranking.</p>`}
     <div class="btns"><button class="btn sm" id="onRank">Ver ranking</button><button class="btn sm ghost" id="onFriends">Amigos</button></div>
-    <div class="gactions"><button class="linkbtn" id="aOut">Terminar sessão</button><button class="linkbtn" id="gDel">Apagar os meus dados do ranking</button></div><div id="gform"></div>`;
+    <div class="gactions"><button class="linkbtn" id="aOut">Terminar sessão</button><button class="linkbtn" id="gDel">Apagar os meus dados do ranking</button></div>`;
   $('onRank').onclick=()=>openLb('rank', true);
   $('onFriends').onclick=()=>openLb('friends');
   $('aOut').onclick=()=>gForm('logout'); $('gDel').onclick=()=>gForm('delete');
@@ -1012,6 +1021,7 @@ function renderFriends(body){
 }
 $('lbTabs').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; lbTab=b.dataset.t; renderLb(); if(lbTab==='rank') loadLb(); else loadFriends(); });
 $('lbClose').onclick=()=>closeModal('lbm');
+$('fm').addEventListener('click',e=>{ if(e.target===$('fm')){ closeModal('fm'); $('gform').innerHTML=''; } });
 $('lbm').addEventListener('click',e=>{ if(e.target===$('lbm')) closeModal('lbm'); });
 $('optWhere').addEventListener('click',e=>{ const b=e.target.closest('.choice'); if(!b) return; prefs.on = b.dataset.v==='on'; if(!prefs.on && prefs.len===7) prefs.len=6; store.set('az-prefs2',prefs); renderHome(); });
 
