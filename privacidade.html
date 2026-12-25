@@ -21,54 +21,65 @@ ul{padding-left:20px} li{margin:4px 0}
 <body>
 <main>
 <h1>Política de privacidade</h1>
-<p class="muted">Azulejo das Palavras · última atualização: 20/12/2026</p>
+<p class="muted">Azulejo das Palavras · última atualização: 25/12/2026</p>
 
 <h2>1. Quem é o responsável</h2>
-<p>O Azulejo das Palavras é um jogo pessoal, sem fins comerciais, mantido por Daniel Martins. Contacto para questões de privacidade: <b>[email de contacto]</b>.</p>
+<p>A app Azulejo das Palavras é feita e mantida pela <b>Mitra Games</b>, sem fins comerciais. Contacto: o e-mail indicado na página da app, na loja onde a instalou.</p>
 
-<h2>2. O jogo funciona sem conta</h2>
-<p>Os modos Sozinho (no aparelho) e Duelo funcionam sem registo e sem internet. A Palavra do dia precisa de internet e de um ID, porque a palavra é sorteada e avaliada no servidor. O progresso, as estatísticas e as definições ficam guardados apenas no seu aparelho (armazenamento local do navegador ou da app) e não são enviados para nenhum servidor.</p>
+<h2>2. Sem ID, nada sai do seu aparelho</h2>
+<p>Os modos Sozinho (no aparelho) e Duelo funcionam sem registo e sem internet. O progresso, as estatísticas, as conquistas e as definições ficam guardados no aparelho e não são enviados para o nosso servidor. A exceção são as conquistas de quem tem um ID com password (ponto 3).</p>
+<p>Se puser uma <b>foto</b> no seu azulejo, ela fica só neste aparelho: não a enviamos, e os outros jogadores veem só a letra do seu ID. A app só recebe a imagem que escolher e guarda apenas o recorte. Sai ao tocar em «Apagar a foto», ao terminar a sessão ou ao apagar a conta.</p>
+<p>Em Android, se tiver a cópia de segurança do Google ligada, estes dados podem ir para a sua conta Google, cifrados de ponta a ponta. Não temos acesso a essa cópia. Pode desligá-la nas definições do telemóvel.</p>
 
-<h2>3. Ranking, amigos e jogo online (opcional)</h2>
-<p>Só se decidir usar o ranking de amigos da Palavra do dia, a Competição ou o Sozinho online, o jogo envia para o servidor:</p>
+<h2>3. O que enviamos quando joga online</h2>
+<p>A Palavra do dia, a Competição, o Sozinho online, o ranking e os amigos precisam de internet e de um ID. Só ao usá-los é que a app envia para o servidor:</p>
 <ul>
-  <li>o nome de jogador que escolher (recomendamos uma alcunha em vez do nome completo);</li>
-  <li>um identificador aleatório do aparelho e um código secreto (guardado apenas em forma cifrada);</li>
-  <li>se criar uma conta: a password e o código de recuperação, guardados apenas em forma cifrada irreversível (bcrypt) — nunca os conseguimos ler — e as sessões abertas em cada aparelho;</li>
-  <li>os grupos que criar ou em que entrar (código, nome do grupo e membros);</li>
-  <li>a palavra do dia: as palavras que tentar, o dia, a variante (Portugal ou Brasil), os pontos, o número de tentativas e a grelha de cores;</li>
-  <li>no Sozinho online (só com conta): as suas séries (língua, letras, dificuldade, pontos, palavras e tentativas de cada palavra);</li>
-  <li>os amigos que adicionar e os pedidos de amizade enviados, recebidos ou recusados.</li>
+  <li><b>O seu ID</b> (nome de jogador). Escolha uma alcunha, não o seu nome completo. Se tiver conta, também a cor e o desenho do seu azulejo e a data da última ligação.</li>
+  <li><b>Um código aleatório deste aparelho</b>, que serve para o reconhecer. No servidor fica só um resumo.</li>
+  <li><b>Se criar uma password:</b> a password e o código de recuperação, guardados de forma que ninguém os consegue ler, nem nós (bcrypt), e as sessões abertas em cada aparelho.</li>
+  <li><b>Conquistas</b> (só IDs com password): as que ganhou e o dia, quantas palavras acertou e quantas Palavras do dia terminou em cada aparelho, em todos os modos, e um código aleatório por aparelho. Só o próprio vê a lista. Se usar no azulejo um desenho ganho com uma conquista, os outros jogadores veem esse desenho.</li>
+  <li><b>Palavra do dia:</b> as palavras que tentar, o dia, o idioma, os pontos, o número de tentativas, a grelha de cores e o tempo que demorou.</li>
+  <li><b>Sozinho online:</b> as suas séries (idioma, letras, dificuldade, pontos, palavras e tentativas).</li>
+  <li><b>Competição:</b> as competições em que entra, as suas tentativas, os pontos e o tempo que demora em cada palavra.</li>
+  <li><b>Amigos:</b> as amizades e os pedidos enviados, recebidos ou recusados.</li>
+  <li><b>Grupos</b> criados em versões antigas: código, nome e membros. Já não aparecem na app.</li>
 </ul>
-<p>Não recolhemos e-mail, localização, contactos nem qualquer identificador de publicidade. Para proteger o serviço contra abusos, o servidor guarda durante 2 dias um resumo truncado e irreversível do endereço IP.</p>
+<p>Para travar abusos, o servidor guarda durante cerca de 2 dias um resumo do endereço IP, feito com uma chave secreta. O IP em si não fica guardado na nossa base de dados.</p>
+<p>Não pedimos e-mail, telefone, localização nem contactos. Não há publicidade, estatísticas de utilização, perfis nem venda de dados.</p>
 
-<h2>4. Para que servem os dados</h2>
-<p>Para mostrar o ranking entre os membros do seu grupo e, no Sozinho online, o ranking global e o de amigos. <b>No ranking global, o seu ID e as suas melhores séries ficam visíveis para os outros jogadores com conta.</b> A base legal é a execução do serviço que pediu (artigo 6.º, n.º 1, alínea b) do RGPD). Não há publicidade, analítica, perfis nem venda de dados.</p>
-
-<h2>5. Onde ficam os dados</h2>
+<h2>4. O que os outros jogadores veem</h2>
 <ul>
-  <li><b>Supabase</b> (base de dados do ranking), região <b>[região do projeto Supabase]</b>, que usa a rede da Cloudflare;</li>
-  <li><b>GitHub Pages</b> (alojamento do site do jogo), que regista o endereço IP de quem visita o site.</li>
-</ul>
-<p>Estes prestadores atuam como subcontratantes. Eventuais transferências para fora da UE estão cobertas pelo EU-US Data Privacy Framework ou por cláusulas contratuais-tipo.</p>
-
-<h2>6. Durante quanto tempo</h2>
-<p>Os dados do ranking ficam guardados até os apagar ou até 12 meses sem jogar. Os registos técnicos dos prestadores são de curta duração.</p>
-
-<h2>7. Os seus direitos e como apagar os dados</h2>
-<ul>
-  <li><b>Apagar:</b> no jogo, em Palavra do dia → Ranking de amigos → «Apagar os meus dados do ranking». Isto apaga do servidor o seu nome, grupos e resultados.</li>
-  <li><b>Corrigir:</b> pode mudar o seu nome em «Mudar nome».</li>
-  <li><b>Conta:</b> pode mudar a password, gerar um código de recuperação novo ou terminar a sessão no ranking de amigos. Sem o código de recuperação não é possível recuperar uma password esquecida.</li>
-  <li>Se já não tiver o jogo, pode pedir o apagamento ou o acesso aos seus dados pelo contacto acima.</li>
-  <li>Tem também direito a apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).</li>
+  <li><b>Ranking</b> (só IDs com password): o seu ID, o seu azulejo (a cor e a letra ou o desenho, nunca a foto), os pontos somados na Palavra do dia, os dias jogados e as suas melhores séries. Veem-no os outros jogadores com conta.</li>
+  <li><b>Competição:</b> quem participa vê o ID, o azulejo (a cor e a letra ou o desenho, nunca a foto), os pontos, as palavras certas, o número de tentativas e o tempo de cada jogador.</li>
+  <li><b>Amigos:</b> quem escrever o seu ID pode enviar-lhe um pedido. Pode recusá-lo. Nos pedidos e na lista de amigos, a outra pessoa vê o seu ID e o seu azulejo.</li>
 </ul>
 
-<h2>8. Menores</h2>
-<p>O jogo não pede a idade. Quem tiver menos de 13 anos deve usar o ranking apenas com autorização dos pais e sempre com uma alcunha.</p>
+<h2>5. Porque podemos tratar estes dados</h2>
+<p>Para lhe prestar o serviço que pediu ao jogar online (artigo 6.º, n.º 1, alínea b) do RGPD). O resumo do IP serve o nosso interesse legítimo de proteger o servidor (alínea f)).</p>
 
-<h2>9. Segurança</h2>
-<p>Todas as ligações usam HTTPS. O servidor só aceita pedidos através de funções controladas, com limites de utilização e sem acesso direto às tabelas.</p>
+<h2>6. Onde ficam</h2>
+<p>Numa base de dados da <b>Supabase</b>, em servidores na Irlanda (União Europeia), com ligações que passam pela rede da Cloudflare. Tratam os dados por nossa conta. Eventuais transferências para fora da União Europeia estão cobertas pelo EU-US Data Privacy Framework ou por cláusulas contratuais-tipo.</p>
+
+<h2>7. Durante quanto tempo</h2>
+<ul>
+  <li><b>ID sem password:</b> é apagado, com tudo o que tem, após 90 dias sem se ligar. Até lá, qualquer pessoa que escreva esse ID pode entrar nele, ver os pontos e as competições, ou criar uma password e ficar com ele.</li>
+  <li><b>ID com password:</b> fica guardado até o apagar.</li>
+  <li><b>Competições terminadas:</b> cada jogador vê as suas 5 últimas. As outras são apagadas ao fim de cerca de 7 dias.</li>
+</ul>
+
+<h2>8. Os seus direitos</h2>
+<ul>
+  <li><b>Apagar:</b> no menu, toque na sua conta (no canto de cima) e em «Apagar a conta e os dados». O ID, os resultados, as conquistas e os amigos saem logo do servidor. Os dados que estão só no aparelho saem ao desinstalar a app.</li>
+  <li><b>Corrigir:</b> pode mudar o ID em «Mudar nome», na sua conta.</li>
+  <li><b>Pedir uma cópia, limitar ou opor-se,</b> ou apagar se já não tiver a app: use o contacto do ponto 1.</li>
+  <li>Pode apresentar queixa à Comissão Nacional de Proteção de Dados (CNPD).</li>
+</ul>
+
+<h2>9. Menores</h2>
+<p>A app não pede a idade. Quem tiver menos de 13 anos deve jogar online só com autorização dos pais e sempre com uma alcunha.</p>
+
+<h2>10. Segurança e alterações</h2>
+<p>Todas as ligações são cifradas (HTTPS). O servidor só aceita pedidos por funções próprias, com limites de utilização, e ninguém acede às tabelas diretamente. Se esta política mudar, a nova versão aparece aqui, com a data no topo.</p>
 </main>
 </body>
 </html>

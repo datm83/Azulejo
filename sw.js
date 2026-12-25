@@ -1,7 +1,8 @@
 // Azulejo das Palavras - service worker (funcionamento offline)
 // Ao publicar uma nova versão, aumente o número abaixo.
-const VERSION = 'azulejo-v18.2';
-const FILES = ['./', './index.html', './app.js', './config.js', './guard.js', './sw-register.js', './privacidade.html', './manifest.webmanifest',
+// Numeração desde 24/12/2026: 0.310, por publicar (três casas); a 1.0 fica para a publicação. Ver LEIA-PRIMEIRO.md.
+const VERSION = 'azulejo-v0.320';
+const FILES = ['./', './index.html', './app.js', './config.js', './guard.js', './sw-register.js', './privacidade.html', './privacidade-br.html', './manifest.webmanifest',
   './fonts/bricolage-grotesque-latin-500-normal.woff2', './fonts/bricolage-grotesque-latin-700-normal.woff2', './fonts/bricolage-grotesque-latin-800-normal.woff2',
   './fonts/figtree-latin-400-normal.woff2', './fonts/figtree-latin-500-normal.woff2', './fonts/figtree-latin-600-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
@@ -17,8 +18,10 @@ self.addEventListener('install', e => {
     .then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'}))))
     .then(() => self.skipWaiting()));
 });
+// Ao ativar, apaga só as versões antigas do Azulejo. A cache é de todo o endereço do site,
+// por isso as de outros jogos no mesmo endereço ficam como estão.
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('azulejo-') && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
@@ -38,14 +41,12 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin || !url.pathname.startsWith(SCOPE)) return;
-  // Navegação: devolve sempre o index.html (sem parâmetros) — rede primeiro, cache se offline
-  const isNav = req.mode === 'navigate';
+  // Tudo sai da cache desta versão, que foi preenchida de uma só vez ao instalar: assim o index.html e o
+  // app.js são sempre da mesma versão. As versões novas chegam com um sw.js novo (ver sw-register.js).
+  // Navegação: devolve o index.html (sem parâmetros).
+  // A política de privacidade é uma página à parte e abre-se a si própria.
+  const isNav = req.mode === 'navigate' && !/\/privacidade(-br)?\.html$/.test(url.pathname);
   const key = isNav ? new URL('./index.html', self.location).href : url.origin + url.pathname;
   if (!isNav && !ALLOWED.has(url.pathname)) return;      // fora da lista: rede normal, sem cache
-  e.respondWith(fetch(isNav ? key : req, {cache: 'no-cache'}).then(r => {
-    if (r.ok && r.type === 'basic' && !r.redirected) {
-      const copy = r.clone(); caches.open(VERSION).then(c => c.put(key, copy));
-    }
-    return r;
-  }).catch(() => caches.match(key).then(r => r || caches.match(new URL('./index.html', self.location).href))));
+  e.respondWith(caches.open(VERSION).then(c => c.match(key)).then(r => r || fetch(isNav ? key : req, {cache: 'no-cache'})));
 });

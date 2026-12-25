@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Política de privacidade · Azulejo das Palavras</title>
+<style>
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+:root{--bg:#EEF1F6;--card:#fff;--ink:#16223A;--muted:#5B6782;--line:#C9D1E0;--accent:#1F4E9C}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#0E1524;--card:#16203A;--ink:#E8EDF7;--muted:#9AA6C0;--line:#2C3A5C;--accent:#7FA6EC}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Figtree","Segoe UI",system-ui,sans-serif;padding:24px 16px}
+main{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 26px}
+h1{font:800 28px/1.15 "Bricolage Grotesque","Segoe UI",sans-serif;margin:0 0 4px}
+h2{font-size:17px;margin:26px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)} .muted{color:var(--muted);font-size:14px}
+ul{padding-left:20px} li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Política de privacidade</h1>
+<p class="muted">Azulejo das Palavras · última atualização: 25/12/2026</p>
+
+<h2>1. Quem é o responsável</h2>
+<p>O app Azulejo das Palavras é feito e mantido pela <b>Mitra Games</b>, sem fins comerciais. Contato: o e-mail indicado na página do app, na loja onde o instalou.</p>
+
+<h2>2. Sem ID, nada sai do seu aparelho</h2>
+<p>Os modos Sozinho (no aparelho) e Duelo funcionam sem cadastro e sem internet. O progresso, as estatísticas, as conquistas e as configurações ficam salvos no aparelho e não são enviados para o nosso servidor. A exceção são as conquistas de quem tem um ID com senha (ponto 3).</p>
+<p>Se puser uma <b>foto</b> no seu azulejo, ela fica só neste aparelho: não a enviamos, e os outros jogadores veem só a letra do seu ID. O app só recebe a imagem que escolher e guarda apenas o recorte. Sai ao tocar em “Apagar a foto”, ao sair da conta ou ao apagar a conta.</p>
+<p>No Android, se tiver o backup do Google ativado, estes dados podem ir para a sua conta Google, criptografados de ponta a ponta. Não temos acesso a esse backup. Pode desativá-lo nas configurações do celular.</p>
+
+<h2>3. O que enviamos quando joga online</h2>
+<p>A Palavra do dia, a Competição, o Sozinho online, o ranking e os amigos precisam de internet e de um ID. Só ao usá-los é que o app envia para o servidor:</p>
+<ul>
+  <li><b>O seu ID</b> (nome de jogador). Escolha um apelido, não o seu nome completo. Se tiver conta, também a cor e o desenho do seu azulejo e a data da última conexão.</li>
+  <li><b>Um código aleatório deste aparelho</b>, que serve para o reconhecer. No servidor fica só um resumo.</li>
+  <li><b>Se criar uma senha:</b> a senha e o código de recuperação, salvos de forma que ninguém os consegue ler, nem nós (bcrypt), e as sessões abertas em cada aparelho.</li>
+  <li><b>Conquistas</b> (só IDs com senha): as que ganhou e o dia, quantas palavras acertou e quantas Palavras do dia terminou em cada aparelho, em todos os modos, e um código aleatório por aparelho. Só o próprio vê a lista. Se usar no azulejo um desenho ganho com uma conquista, os outros jogadores veem esse desenho.</li>
+  <li><b>Palavra do dia:</b> as palavras que tentar, o dia, o idioma, os pontos, o número de tentativas, a grade de cores e o tempo que demorou.</li>
+  <li><b>Sozinho online:</b> as suas séries (idioma, letras, dificuldade, pontos, palavras e tentativas).</li>
+  <li><b>Competição:</b> as competições em que entra, as suas tentativas, os pontos e o tempo que demora em cada palavra.</li>
+  <li><b>Amigos:</b> as amizades e os pedidos enviados, recebidos ou recusados.</li>
+  <li><b>Grupos</b> criados em versões antigas: código, nome e membros. Já não aparecem no app.</li>
+</ul>
+<p>Para travar abusos, o servidor guarda durante cerca de 2 dias um resumo do endereço IP, feito com uma chave secreta. O IP em si não fica salvo na nossa base de dados.</p>
+<p>Não pedimos e-mail, telefone, localização nem contatos. Não há publicidade, estatísticas de uso, perfis nem venda de dados.</p>
+
+<h2>4. O que os outros jogadores veem</h2>
+<ul>
+  <li><b>Ranking</b> (só IDs com senha): o seu ID, o seu azulejo (a cor e a letra ou o desenho, nunca a foto), os pontos somados na Palavra do dia, os dias jogados e as suas melhores séries. Quem vê são os outros jogadores com conta.</li>
+  <li><b>Competição:</b> quem participa vê o ID, o azulejo (a cor e a letra ou o desenho, nunca a foto), os pontos, as palavras certas, o número de tentativas e o tempo de cada jogador.</li>
+  <li><b>Amigos:</b> quem escrever o seu ID pode enviar um pedido a você. Pode recusá-lo. Nos pedidos e na lista de amigos, a outra pessoa vê o seu ID e o seu azulejo.</li>
+</ul>
+
+<h2>5. Porque podemos tratar estes dados</h2>
+<p>Para prestar o serviço que pediu ao jogar online (artigo 6.º, n.º 1, alínea b) do RGPD e, no Brasil, artigo 7.º, V, da LGPD). O resumo do IP serve o nosso interesse legítimo de proteger o servidor (alínea f) do RGPD e artigo 7.º, IX, da LGPD).</p>
+
+<h2>6. Onde ficam</h2>
+<p>Numa base de dados da <b>Supabase</b>, em servidores na Irlanda (União Europeia), com conexões que passam pela rede da Cloudflare. Tratam os dados por nossa conta. Eventuais transferências para fora da União Europeia estão cobertas pelo EU-US Data Privacy Framework ou por cláusulas contratuais-tipo.</p>
+
+<h2>7. Durante quanto tempo</h2>
+<ul>
+  <li><b>ID sem senha:</b> é apagado, com tudo o que tem, após 90 dias sem se conectar. Até lá, qualquer pessoa que escreva esse ID pode entrar nele, ver os pontos e as competições, ou criar uma senha e ficar com ele.</li>
+  <li><b>ID com senha:</b> fica salvo até o apagar.</li>
+  <li><b>Competições terminadas:</b> cada jogador vê as suas 5 últimas. As outras são apagadas ao fim de cerca de 7 dias.</li>
+</ul>
+
+<h2>8. Os seus direitos</h2>
+<ul>
+  <li><b>Apagar:</b> no menu, toque na sua conta (no canto de cima) e em “Apagar a conta e os dados”. O ID, os resultados, as conquistas e os amigos saem logo do servidor. Os dados que estão só no aparelho saem ao desinstalar o app.</li>
+  <li><b>Corrigir:</b> pode mudar o ID em “Mudar nome”, na sua conta.</li>
+  <li><b>Pedir uma cópia, limitar ou se opor,</b> ou apagar se já não tiver o app: use o contato do ponto 1.</li>
+  <li>Pode apresentar reclamação à Agência Nacional de Proteção de Dados (ANPD), no Brasil, ou à Comissão Nacional de Proteção de Dados (CNPD), em Portugal.</li>
+</ul>
+
+<h2>9. Menores</h2>
+<p>O app não pede a idade. Quem tiver menos de 13 anos deve jogar online só com autorização dos pais e sempre com um apelido.</p>
+
+<h2>10. Segurança e alterações</h2>
+<p>Todas as conexões são criptografadas (HTTPS). O servidor só aceita pedidos por funções próprias, com limites de uso, e ninguém acessa as tabelas diretamente. Se esta política mudar, a nova versão aparece aqui, com a data no topo.</p>
+</main>
+</body>
+</html>

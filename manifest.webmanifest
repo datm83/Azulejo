@@ -1,7 +1,7 @@
 {
   "name": "Azulejo das Palavras",
   "short_name": "Azulejo",
-  "description": "Jogo de adivinhar palavras em português, com 4, 5 ou 6 letras.",
+  "description": "Jogo de adivinhar palavras em português, com 4 a 7 letras.",
   "lang": "pt",
   "start_url": "./",
   "scope": "./",
